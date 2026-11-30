@@ -974,6 +974,19 @@ body.rc-dentro .floating-whatsapp {
   cursor: pointer;
 }
 
+/* En el formulario de mensaje el globito de WhatsApp queda visible. */
+body.rc-dentro.rc-otro .floating-whatsapp {
+  display: flex !important;
+}
+
+/* Logos de clientes mas grandes (30/11/2026). */
+.clientes-logos img {
+  width: auto !important;
+  height: 58px !important;
+  max-width: 150px !important;
+  border-radius: 8px;
+}
+
 /* Streaming en el pie (30/11/2026): una frase y las plataformas. */
 .footer-partner {
   display: inline-flex;
