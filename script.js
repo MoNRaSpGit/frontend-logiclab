@@ -18,7 +18,21 @@ function randomVisitorId() {
   }
 }
 
-const visitorId = randomVisitorId();
+// (30/11/2026) El mismo id mientras dure la pestaña, aunque recarguen: asi en
+// Movimientos se ve el recorrido completo de cada persona.
+function sessionVisitorId() {
+  try {
+    const saved = sessionStorage.getItem("ll-visita");
+    if (saved) return saved;
+    const created = randomVisitorId();
+    sessionStorage.setItem("ll-visita", created);
+    return created;
+  } catch {
+    return randomVisitorId();
+  }
+}
+
+const visitorId = sessionVisitorId();
 
 // Derivados desde Qq Digital (27/11/2026): su aviso entra con ?ref=qq. La
 // marca dura 30 días, sale en cada mensaje de WhatsApp y en la medición.
@@ -525,12 +539,23 @@ function setupJourneyTracking() {
 
   [
     ["[data-qq-link]", "pie-qq"],
+    [".closing-instagram", "instagram"],
+    [".faq summary", "preguntas"],
     ['a.btn[href="#rubros"]', "como-funciona"],
     ["[data-bf-banner]", "banner-black-friday"]
   ].forEach(([selector, section]) => {
     document.querySelectorAll(selector).forEach((element) => {
       element.addEventListener("click", () => track("clic", { section }));
     });
+  });
+
+  // Salir y volver (cerrar la pestaña, irse a WhatsApp, apagar la pantalla).
+  let hidden = false;
+  document.addEventListener("visibilitychange", () => {
+    const now = document.visibilityState === "hidden";
+    if (now === hidden) return;
+    hidden = now;
+    track("clic", { section: now ? "salio" : "volvio" });
   });
 
   if (!("IntersectionObserver" in window)) return;
@@ -546,7 +571,7 @@ function setupJourneyTracking() {
     // sea más alta que el celular).
     { rootMargin: "0px 0px -50% 0px" }
   );
-  ["rubros", "precios"].forEach((id) => {
+  ["clientes", "preguntas"].forEach((id) => {
     const section = document.getElementById(id);
     if (section) observer.observe(section);
   });

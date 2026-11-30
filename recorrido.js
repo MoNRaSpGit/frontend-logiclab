@@ -105,6 +105,8 @@
   function go(view, rubro) { history.pushState({ rc: { view: view, rubro: rubro || null } }, ""); mostrar(view, rubro); }
   window.addEventListener("popstate", function (event) {
     var rc = event.state && event.state.rc;
+    // Boton Volver o el "atras" del celular.
+    if (state.view !== "rubros") medir("clic", { section: "volver" });
     mostrar(rc ? rc.view : "rubros", rc ? rc.rubro : null);
   });
   function boton(texto, clase, alTocar) { var b = add('<button type="button" class="btn ' + clase + '">' + texto + "</button>"); b.addEventListener("click", alTocar); return b; }
@@ -132,7 +134,7 @@
         grid.appendChild(tile);
       });
       var missing = add('<button type="button" class="missing"><b>¿No encontraste tu rubro?</b><span>Escribinos acá ›</span></button>');
-      missing.addEventListener("click", function () { go("otro"); });
+      missing.addEventListener("click", function () { go("otro"); medir("clic", { section: "no-encontre" }); });
       return;
     }
 
@@ -220,7 +222,7 @@
       });
       add('<p class="terms">Cancelás cuando quieras · soporte y capacitación</p>');
       var otra = add('<button type="button" class="missing"><b>¿Precisás otra cosa?</b><span>Contanos ›</span></button>');
-      otra.addEventListener("click", function () { go("otro"); });
+      otra.addEventListener("click", function () { medir("clic", { section: "otra-cosa" }); go("otro"); });
       return;
     }
 
