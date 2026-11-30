@@ -128,10 +128,10 @@ const QUOTE_CONFIG = {
   almacen: {
     base: { label: "Escaneás el producto y sale el ticket" },
     extras: [
-      { key: "stock", label: "Stock al día con carga de mercadería" },
-      { key: "resumen", label: "Resumen del mes con gráficas" },
+      { key: "resumen", label: "Panel con las ventas del día" },
       { key: "cuenta", label: "Cuenta corriente de tus clientes" },
-      { key: "caja2", label: "Dos cajas a la vez" }
+      { key: "caja2", label: "Dos cajas a la vez" },
+      { key: "etiquetas", label: "Etiquetas con código de barras" }
     ]
   },
   gimnasio: {
@@ -155,19 +155,18 @@ const QUOTE_CONFIG = {
   reservas: {
     base: { label: "Reservas online las 24 h + tu agenda del día + respuesta automática con tu link" },
     extras: [
-      { key: "recordatorio", label: "Recordatorio automático al cliente" },
-      { key: "estadisticas", label: "Estadísticas de tu agenda" },
       { key: "profesionales", label: "Agenda para varios profesionales" },
-      { key: "pro2", label: "Historial de cada cliente" }
+      { key: "horarios", label: "Horarios a tu medida" },
+      { key: "mensaje", label: "Mensaje de WhatsApp ya armado para tu cliente" }
     ]
   },
   distribuidora: {
     base: { label: "Pedidos desde la calle, directo a la oficina" },
     extras: [
       { key: "boletas", label: "Boletas en la oficina" },
-      { key: "stock", label: "Stock" },
-      { key: "ruta", label: "Ruta de reparto más corta" },
-      { key: "vendedores", label: "Varios vendedores" }
+      { key: "vendedores", label: "Varios vendedores" },
+      { key: "grafica", label: "Gráfica de ventas por vendedor" },
+      { key: "comisiones", label: "Comisiones" }
     ]
   },
   campo: {
@@ -183,14 +182,17 @@ const QUOTE_CONFIG = {
 
 function getPlans(rubro) {
   const cfg = QUOTE_CONFIG[rubro];
-  const completeItems = cfg.extras.slice(0, 2).map((extra) => extra.label);
+  // Con menos de 4 extras (Turnos) no hay plan Pro: Completo ya trae todo.
+  const hasPro = cfg.extras.length >= 4;
+  const completeItems = cfg.extras.slice(0, hasPro ? 2 : cfg.extras.length).map((extra) => extra.label);
   const proItems = cfg.extras.map((extra) => extra.label);
   const allLooseTotal = PRICE_LADDER.standard + PRICE_LADDER.extraPrice * cfg.extras.length;
-  return [
+  const plans = [
     { name: "Estándar", price: PRICE_LADDER.standard, items: [] },
     { name: "Completo", price: PRICE_LADDER.complete, items: completeItems, featured: true },
-    { name: "Pro", price: PRICE_LADDER.pro, items: proItems, savings: allLooseTotal - PRICE_LADDER.pro }
+    { name: "Pro", price: PRICE_LADDER.pro, items: proItems, savings: Math.max(0, allLooseTotal - PRICE_LADDER.pro) }
   ];
+  return hasPro ? plans : plans.slice(0, 2);
 }
 
 function buildWhatsappUrl(message) {

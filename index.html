@@ -6,12 +6,12 @@
     <title>Logic Lab · Apps para tu negocio en Tacuarembó</title>
     <meta
       name="description"
-      content="Logic Lab hace apps para negocios de Tacuarembó: ventas, stock, turnos, cuentas y pedidos. Sistema para negocios a tu medida. Probalo 1 mes gratis."
+      content="Logic Lab hace apps para negocios de Tacuarembó: ventas, turnos, cuentas y pedidos. Sistema para negocios a tu medida. Probalo 1 mes gratis."
     />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://logiclabuy.com/" />
     <meta property="og:title" content="Logic Lab · Apps para tu negocio en Tacuarembó" />
-    <meta property="og:description" content="Ventas, stock, turnos, cuentas y pedidos. Probalo 1 mes gratis." />
+    <meta property="og:description" content="Ventas, turnos, cuentas y pedidos. Probalo 1 mes gratis." />
     <meta property="og:image" content="https://logiclabuy.com/media/assets/og-image.png" />
     <meta property="og:url" content="https://logiclabuy.com/" />
     <meta property="og:type" content="website" />
@@ -23,7 +23,7 @@
       href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;900&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=20261130c" />
+    <link rel="stylesheet" href="styles.css?v=20261130e" />
 
     <!--
       Google Search Console: cuando el usuario cree la cuenta (gratis, con su
@@ -38,11 +38,11 @@
         "@context": "https://schema.org",
         "@type": "ProfessionalService",
         "name": "Logic Lab",
-        "description": "Apps a medida para negocios: ventas, stock, turnos, cuentas y pedidos.",
+        "description": "Apps a medida para negocios: ventas, turnos, cuentas y pedidos.",
         "url": "https://logiclabuy.com/",
         "image": "https://logiclabuy.com/media/assets/og-image.png",
         "telephone": "+59892945696",
-        "priceRange": "$350 - $900",
+        "priceRange": "$350 - $1200",
         "areaServed": "Uruguay",
         "address": {
           "@type": "PostalAddress",
@@ -74,124 +74,20 @@
 
     <main>
       <!-- Franja Black Friday: la muestra script.js solo del 27 al 30/11/2026 -->
-      <a class="bf-banner" data-bf-banner href="#precios" hidden>
+      <a class="bf-banner" data-bf-banner data-wa data-wa-section="black-friday" data-wa-msg="Hola! Quiero el 30% de Black Friday" href="#" hidden>
         <strong>Black Friday: 30% menos, para siempre</strong>
-        <span>Solo hasta el lunes 30 · Planes desde $245 por mes ›</span>
+        <span>Solo hasta hoy lunes 30 · Escribinos ›</span>
       </a>
 
-      <!-- 1. HERO -->
-      <section class="hero">
-        <div class="hero-text">
-          <p class="eyebrow">Hecho en Tacuarembó</p>
-          <h1>Apps para tu negocio, en tu celular.</h1>
-          <p class="hero-subtitle">
-            Ventas, stock, turnos, cuentas y pedidos. Hechas a la medida de tu negocio, con soporte por WhatsApp.
-          </p>
-          <div class="hero-actions">
-            <a
-              class="btn btn-gold btn-large"
-              data-wa
-              data-wa-section="hero"
-              data-wa-msg="Hola! Quiero probar el mes gratis"
-              href="#"
-            >
-              Probalo 1 mes gratis
-            </a>
-            <a class="btn btn-ghost btn-large" href="#rubros">Ver cómo funciona</a>
-          </div>
-          <p class="hero-footnote">Cancelás cuando quieras · +30 negocios ya trabajan con nosotros</p>
-        </div>
-        <div class="hero-media">
-          <div class="phone-frame">
-            <video
-              class="phone-video"
-              muted
-              loop
-              playsinline
-              preload="none"
-              poster="media/portadas/generico.webp"
-              data-lazy-src="media/reels/generico.mp4"
-            ></video>
-            <button type="button" class="phone-play" aria-label="Reproducir video">▶</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- 2. RUBROS -->
-      <section id="rubros" class="section section-alt">
-        <h2>¿Qué tipo de negocio tenés?</h2>
-        <div class="rubros-grid">
-          <article class="rubro-card" data-rubro="almacen">
-            <button type="button" class="rubro-media" data-play-video>
-              <img src="media/portadas/almacen.webp" alt="Sistema para comercios en Tacuarembó" loading="lazy" />
-              <span class="rubro-play">▶</span>
-            </button>
-            <div class="rubro-info">
-              <h3>Comercio</h3>
-              <button type="button" class="rubro-link" data-play-video>Ver video ›</button>
-            </div>
-          </article>
-
-          <article class="rubro-card" data-rubro="reservas">
-            <button type="button" class="rubro-media" data-play-video>
-              <img src="media/portadas/reservas.webp" alt="App de turnos y reservas para barbería y profesionales en Uruguay" loading="lazy" />
-              <span class="rubro-play">▶</span>
-            </button>
-            <div class="rubro-info">
-              <h3>Turnos y reservas</h3>
-              <button type="button" class="rubro-link" data-play-video>Ver video ›</button>
-            </div>
-          </article>
-
-          <article class="rubro-card" data-rubro="restaurante">
-            <button type="button" class="rubro-media" data-play-video>
-              <img src="media/portadas/restaurante.webp" alt="Sistema de pedidos y comanda para restaurante" loading="lazy" />
-              <span class="rubro-play">▶</span>
-            </button>
-            <div class="rubro-info">
-              <h3>Restaurante</h3>
-              <button type="button" class="rubro-link" data-play-video>Ver video ›</button>
-            </div>
-          </article>
-
-          <article class="rubro-card" data-rubro="gimnasio">
-            <button type="button" class="rubro-media" data-play-video>
-              <img src="media/portadas/gimnasio.webp" alt="App para gimnasio en Uruguay" loading="lazy" />
-              <span class="rubro-play">▶</span>
-            </button>
-            <div class="rubro-info">
-              <h3>Gimnasio</h3>
-              <button type="button" class="rubro-link" data-play-video>Ver video ›</button>
-            </div>
-          </article>
-
-          <article class="rubro-card" data-rubro="distribuidora">
-            <button type="button" class="rubro-media" data-play-video>
-              <img src="media/portadas/distribuidora.webp" alt="Sistema para distribuidora y reparto en Uruguay" loading="lazy" />
-              <span class="rubro-play">▶</span>
-            </button>
-            <div class="rubro-info">
-              <h3>Distribuidora</h3>
-              <button type="button" class="rubro-link" data-play-video>Ver video ›</button>
-            </div>
-          </article>
-
-          <article class="rubro-card" data-rubro="campo">
-            <button type="button" class="rubro-media" data-play-video>
-              <img src="media/portadas/campo.webp" alt="Sistema de gestión de campo y ganado en Tacuarembó" loading="lazy" />
-              <span class="rubro-play">▶</span>
-            </button>
-            <div class="rubro-info">
-              <h3>Campo</h3>
-              <button type="button" class="rubro-link" data-play-video>Ver video ›</button>
-            </div>
-          </article>
-        </div>
-        <p class="rubros-footnote">
-          ¿Tu rubro no está?
-          <a data-wa data-wa-section="custom" data-wa-msg="Hola! Quiero una app para mi negocio" href="#">Lo hacemos a tu medida ›</a>
-        </p>
-      </section>
+      <!-- 1. RECORRIDO INTERACTIVO (recorrido.js). Lo de adentro se ve solo si
+           no hay JavaScript, y sirve para los buscadores. -->
+      <div id="recorrido">
+        <section class="section">
+          <h1>Apps para tu negocio en Tacuarembó</h1>
+          <p>Comercio, restaurante, reservas, gimnasio, distribuidora y agro. Probalo 1 mes gratis.</p>
+          <p><a data-wa data-wa-section="hero" data-wa-msg="Hola! Quiero probar el mes gratis" href="#">Escribinos al 092 945 696</a></p>
+        </section>
+      </div>
 
       <!-- 3. COMO FUNCIONA -->
       <section class="section">
@@ -228,36 +124,6 @@
           <img src="media/clientes/lamilagrosa.webp" alt="La Milagrosa" loading="lazy" />
         </div>
         <p class="clientes-count">+30 negocios de la zona ya lo usan todos los días</p>
-      </section>
-
-      <!-- 5. PRECIOS -->
-      <section id="precios" class="section">
-        <h2 data-precios-titulo>Planes de $350, $600 y $900 por mes</h2>
-        <p class="precios-intro">Para cualquier negocio. ¿Tu negocio es más grande? Lo armamos a tu medida.</p>
-        <div class="precios-grid">
-          <article class="precio-card">
-            <h3>Estándar</h3>
-            <p class="precio-valor" data-precio="350">$350/mes</p>
-          </article>
-          <article class="precio-card precio-card-featured">
-            <h3>★ Completo</h3>
-            <p class="precio-valor" data-precio="600">$600/mes</p>
-          </article>
-          <article class="precio-card">
-            <h3>Pro</h3>
-            <p class="precio-valor" data-precio="900">$900/mes</p>
-          </article>
-          <article class="precio-card precio-card-custom">
-            <h3>Personalizado</h3>
-            <a data-wa data-wa-section="custom" data-wa-msg="Hola! Quiero un plan personalizado para mi negocio" href="#" class="precio-link">Pedí tu presupuesto ›</a>
-          </article>
-        </div>
-        <p class="precios-footnote">Todos incluyen soporte por WhatsApp y capacitación para tu personal.</p>
-        <p class="precios-footnote precios-footnote-strong">Cualquiera de ellos: 1 mes gratis para probar.</p>
-        <p class="precios-footnote bf-terms" data-bf-terms hidden>
-          Black Friday: el 30% menos es para siempre. Cuando termina el mes gratis, pagás el plan que elijas con ese
-          descuento. Solo para clientes nuevos que escriban hasta el lunes 30/11.
-        </p>
       </section>
 
       <!-- 6. PREGUNTAS FRECUENTES -->
@@ -327,35 +193,7 @@
       </svg>
     </a>
 
-    <!-- Modal de video -->
-    <div class="video-modal" data-video-modal hidden>
-      <div class="video-modal-backdrop" data-video-close></div>
-      <div class="video-modal-content">
-        <button type="button" class="video-modal-close" data-video-close aria-label="Cerrar video">✕</button>
-
-        <div data-video-stage>
-          <video class="video-modal-player" data-video-player controls playsinline></video>
-
-          <p class="video-modal-question" data-video-question hidden>¿Querés saber cuánto te sale?</p>
-
-          <div class="video-modal-actions">
-            <a
-              class="btn btn-whatsapp btn-large video-modal-cta"
-              data-video-cta
-              href="#"
-              target="_blank"
-              rel="noopener"
-            >
-              Lo quiero para mi negocio
-            </a>
-            <button type="button" class="btn btn-gold btn-large" data-quote-open>¿Cuánto me sale?</button>
-          </div>
-        </div>
-
-        <div class="quote-panel" data-quote-panel hidden></div>
-      </div>
-    </div>
-
-    <script src="script.js?v=20261130a" defer></script>
+    <script src="script.js?v=20261130e" defer></script>
+    <script src="recorrido.js?v=20261130e" defer></script>
   </body>
 </html>

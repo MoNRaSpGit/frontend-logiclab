@@ -942,6 +942,13 @@ p {
   font-size: 13px;
 }
 
+/* Adentro del recorrido (pantallas 2 y 3) no sigue el resto de la web. */
+body.rc-dentro main > :not(#recorrido),
+body.rc-dentro .footer,
+body.rc-dentro .floating-whatsapp {
+  display: none !important;
+}
+
 /* Streaming en el pie (30/11/2026): una frase y las plataformas. */
 .footer-partner {
   display: inline-flex;
