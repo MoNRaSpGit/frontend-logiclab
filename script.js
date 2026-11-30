@@ -120,7 +120,8 @@ const LAUNCH_SPOTS = 5;
 // Mientras dura, pisa la oferta de bienvenida.
 const BLACK_FRIDAY = {
   start: Date.parse("2026-11-27T00:00:00-03:00"),
-  end: Date.parse("2026-12-01T00:00:00-03:00"),
+  // Dado por terminado antes de tiempo, el 30/11 (pedido).
+  end: Date.parse("2026-11-30T00:00:00-03:00"),
   discount: 0.3
 };
 
