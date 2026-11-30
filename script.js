@@ -246,59 +246,6 @@ function setupBlackFriday() {
   });
 }
 
-// Pop-up de streaming: entra desde la derecha a los 4 s, se cierra solo a los
-// 10 s (o con la cruz). Sale cada vez que se abre o se recarga la página. No
-// aparece encima del video: espera a que se cierre.
-// Para apagarlo: false.
-const PROMO_ACTIVE = true;
-const PROMO_DELAY_MS = 4000;
-const PROMO_VISIBLE_MS = 10000;
-
-function setupPromoPopup() {
-  const popup = document.querySelector("[data-promo]");
-  const modal = document.querySelector("[data-video-modal]");
-  if (!PROMO_ACTIVE || !popup) return;
-  // Quien vino de Qq vuelve sin la marca "ref=ll": sigue siendo derivado de ellos.
-  if (fromQq) popup.querySelector("[data-promo-link]").href = "https://qqdigital.net/";
-  let closeTimer = 0;
-  let showTimer = 0;
-
-  function close() {
-    clearTimeout(closeTimer);
-    popup.classList.remove("promo-popup-visible");
-    setTimeout(() => {
-      popup.hidden = true;
-    }, 450);
-  }
-
-  function show() {
-    if (modal && !modal.hidden) {
-      showTimer = setTimeout(show, 3000);
-      return;
-    }
-    popup.hidden = false;
-    // Fuerza el calculo de estilos para que la entrada se anime.
-    void popup.offsetWidth;
-    popup.classList.add("promo-popup-visible");
-    closeTimer = setTimeout(close, PROMO_VISIBLE_MS);
-  }
-
-  popup.querySelector("[data-promo-close]").addEventListener("click", close);
-  popup.querySelector("[data-promo-link]").addEventListener("click", close);
-  document.querySelectorAll("[data-play-video]").forEach((trigger) => trigger.addEventListener("click", close));
-  showTimer = setTimeout(show, PROMO_DELAY_MS);
-
-  // Volver con la flecha "atrás" restaura la página sin recargarla.
-  window.addEventListener("pageshow", (event) => {
-    if (!event.persisted) return;
-    clearTimeout(showTimer);
-    clearTimeout(closeTimer);
-    popup.classList.remove("promo-popup-visible");
-    popup.hidden = true;
-    showTimer = setTimeout(show, PROMO_DELAY_MS);
-  });
-}
-
 function setupHeroVideo() {
   const video = document.querySelector(".phone-video");
   const playButton = document.querySelector(".phone-play");
@@ -570,8 +517,12 @@ function setupRubroVideos() {
 // Por dónde anduvo (27/11/2026): qué partes llegó a ver y qué botones tocó
 // además de WhatsApp. Cada cosa se cuenta una sola vez por visita.
 function setupJourneyTracking() {
+  // Quien vino de Qq vuelve sin la marca "ref=ll": sigue siendo derivado de ellos.
+  const qqLink = document.querySelector("[data-qq-link]");
+  if (qqLink && fromQq) qqLink.href = "https://qqdigital.net/";
+
   [
-    ["[data-promo-link]", "popup-qq"],
+    ["[data-qq-link]", "pie-qq"],
     ['a.btn[href="#rubros"]', "como-funciona"],
     ["[data-bf-banner]", "banner-black-friday"]
   ].forEach(([selector, section]) => {
@@ -604,5 +555,4 @@ setupJourneyTracking();
 setupWhatsappLinks();
 setupHeroVideo();
 setupRubroVideos();
-setupPromoPopup();
 trackVisit();
