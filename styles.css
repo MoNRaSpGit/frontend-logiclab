@@ -942,12 +942,13 @@ p {
   font-size: 13px;
 }
 
-/* Linea del socio en el pie (30/11/2026): reemplaza al pop-up, sin interrumpir. */
+/* Streaming en el pie (30/11/2026): una frase y las plataformas. */
 .footer-partner {
   display: inline-flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 4px;
   min-height: 44px;
   margin-bottom: 14px;
   padding: 6px 12px;
@@ -956,8 +957,8 @@ p {
   text-decoration: none;
 }
 
-.footer-partner img {
-  width: 28px;
-  height: 28px;
-  flex-shrink: 0;
+.footer-partner span {
+  color: var(--text-secondary);
+  font-size: 13px;
 }
+
