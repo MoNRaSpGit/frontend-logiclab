@@ -949,6 +949,31 @@ body.rc-dentro .floating-whatsapp {
   display: none !important;
 }
 
+/* Aviso de modo admin: nuestras visitas no cuentan. */
+.admin-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 14px;
+  padding: 8px 16px;
+  background: #123d28;
+  color: #d9ffe9;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.admin-bar button {
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid #4ade80;
+  border-radius: 999px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
 /* Streaming en el pie (30/11/2026): una frase y las plataformas. */
 .footer-partner {
   display: inline-flex;

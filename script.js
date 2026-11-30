@@ -65,7 +65,54 @@ function detectReferral() {
 
 const fromQq = detectReferral();
 
+// Modo admin (30/11/2026): nuestros aparatos no cuentan como visitas. Se
+// activa entrando una vez con ?yo=1 y dura hasta tocar "Cerrar sesión" (o
+// ?yo=0). No es seguridad: solo evita que nos contemos a nosotros mismos.
+const ADMIN_KEY = "ll-admin";
+
+function detectAdmin() {
+  let mark = null;
+  try {
+    const url = new URL(window.location.href);
+    mark = url.searchParams.get("yo");
+    if (mark !== null) {
+      url.searchParams.delete("yo");
+      window.history.replaceState(window.history.state, "", url.toString());
+    }
+  } catch (e) {
+    /* sin URL no hay marca */
+  }
+  try {
+    if (mark === "1") localStorage.setItem(ADMIN_KEY, "1");
+    if (mark === "0") localStorage.removeItem(ADMIN_KEY);
+    return localStorage.getItem(ADMIN_KEY) === "1";
+  } catch (e) {
+    return mark === "1";
+  }
+}
+
+const isAdmin = detectAdmin();
+
+function showAdminBar() {
+  if (!isAdmin) return;
+  const topbar = document.querySelector(".topbar");
+  if (!topbar) return;
+  const bar = document.createElement("div");
+  bar.className = "admin-bar";
+  bar.innerHTML = '<span>✅ Entraste como admin · no contás como visita</span><button type="button">Cerrar sesión</button>';
+  bar.querySelector("button").addEventListener("click", () => {
+    try {
+      localStorage.removeItem(ADMIN_KEY);
+    } catch (e) {
+      /* nada que borrar */
+    }
+    window.location.reload();
+  });
+  topbar.after(bar);
+}
+
 function track(event, extra) {
+  if (isAdmin) return;
   try {
     void fetch(`${API_BASE_URL}/logiclab/events/track`, {
       method: "POST",
@@ -578,6 +625,7 @@ function setupJourneyTracking() {
   });
 }
 
+showAdminBar();
 setupBlackFriday();
 setupJourneyTracking();
 setupWhatsappLinks();
