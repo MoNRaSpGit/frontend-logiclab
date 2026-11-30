@@ -945,10 +945,10 @@ p {
 /* Streaming en el pie (30/11/2026): una frase y las plataformas. */
 .footer-partner {
   display: inline-flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  gap: 12px;
+  text-align: left;
   min-height: 44px;
   margin-bottom: 14px;
   padding: 6px 12px;
@@ -957,7 +957,20 @@ p {
   text-decoration: none;
 }
 
-.footer-partner span {
+.footer-partner img {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  object-fit: contain;
+}
+
+.footer-partner-text {
+  display: grid;
+  gap: 2px;
+}
+
+.footer-partner-text span {
   color: var(--text-secondary);
   font-size: 13px;
 }
