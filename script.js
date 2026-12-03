@@ -257,10 +257,11 @@ function getPlans(rubro) {
   return hasPro ? plans : plans.slice(0, 2);
 }
 
-function buildWhatsappUrl(message) {
-  const offer = isBlackFriday() ? `${message} (Black Friday: 30% menos)` : message;
-  const text = fromQq ? `${offer}\n\n✳️ Ref: QQ` : offer;
-  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+// 02/12/2026 (pedido del usuario): todos los botones abren WhatsApp SIN mensaje
+// precargado. El origen QQ igual queda guardado en la medicion (src "ref-qq"),
+// pero el cliente ya no ve "Ref: QQ". El parametro queda por compatibilidad.
+function buildWhatsappUrl(_message) {
+  return `https://wa.me/${WHATSAPP_NUMBER}`;
 }
 
 function buildQuoteMessage(keyword, descriptor, total) {
