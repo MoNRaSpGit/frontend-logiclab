@@ -80,7 +80,7 @@
           ["Control de gastos", "Lo que sale del gimnasio, ordenado.", demo([["Luz", "$4.200"], ["Alquiler", "$18.000"]])] ] }
       ] },
     restaurante: { nombre: "Restaurante", articulo: "un restaurante" },
-    reservas: { nombre: "Turnos", ejemplo: "barbería, uñas, canchas", articulo: "un negocio con turnos" },
+    reservas: { nombre: "Turnos", ejemplo: "barbería, manicura, canchas", articulo: "un negocio con turnos" },
     distribuidora: { nombre: "Distribuidora", articulo: "una distribuidora" },
     agro: { nombre: "Campo", articulo: "un campo" }
   };
