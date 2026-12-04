@@ -635,10 +635,56 @@ function setupJourneyTracking() {
   if (closing) observer.observe(closing);
 }
 
+// Fase 2 (04/12/2026): si a los 10 s no toco nada, aparece un globito al lado
+// del WhatsApp flotante: "¿Te ayudo a elegir?". Una vez por visita. Tocarlo
+// abre WhatsApp (sin mensaje cargado); la ✕ lo cierra.
+function setupHelpBubble() {
+  const floating = document.querySelector(".floating-whatsapp");
+  if (!floating) return;
+  try {
+    if (sessionStorage.getItem("ll-globito") === "1") return;
+  } catch (e) {
+    /* sin storage: se muestra igual */
+  }
+  let touched = false;
+  const markTouched = () => {
+    touched = true;
+  };
+  ["pointerdown", "keydown"].forEach((type) => document.addEventListener(type, markTouched, { once: true, capture: true }));
+  window.setTimeout(() => {
+    if (touched || document.hidden || document.body.classList.contains("rc-dentro")) return;
+    try {
+      sessionStorage.setItem("ll-globito", "1");
+    } catch (e) {
+      /* nada */
+    }
+    const bubble = document.createElement("div");
+    bubble.className = "wa-globito";
+    bubble.innerHTML = '<a target="_blank" rel="noopener">¿Te ayudo a elegir? 👋</a><button type="button" aria-label="Cerrar">✕</button>';
+    const link = bubble.querySelector("a");
+    link.href = floating.getAttribute("href") || buildWhatsappUrl("");
+    link.addEventListener("click", () => {
+      track("wa_click", { section: "globito" });
+      bubble.remove();
+    });
+    bubble.querySelector("button").addEventListener("click", () => {
+      track("clic", { section: "globito-cerro" });
+      bubble.remove();
+    });
+    document.body.appendChild(bubble);
+    track("clic", { section: "globito-visto" });
+    // Si entra a un rubro, el globito se va con el WhatsApp flotante.
+    new MutationObserver(() => {
+      if (document.body.classList.contains("rc-dentro")) bubble.remove();
+    }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+  }, 10000);
+}
+
 showAdminBar();
 setupBlackFriday();
 setupJourneyTracking();
 setupWhatsappLinks();
 setupHeroVideo();
 setupRubroVideos();
+setupHelpBubble();
 trackVisit();

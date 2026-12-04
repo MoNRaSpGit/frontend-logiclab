@@ -1020,3 +1020,25 @@ body.rc-dentro.rc-otro .floating-whatsapp {
   font-size: 13px;
 }
 
+
+/* Globito "¿Te ayudo a elegir?" al lado del WhatsApp flotante (fase 2, 04/12/2026). */
+.wa-globito {
+  position: fixed;
+  right: 84px;
+  bottom: 24px;
+  z-index: 31;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  max-width: calc(100vw - 104px);
+  padding: 4px 4px 4px 14px;
+  border-radius: 16px 16px 4px 16px;
+  background: #fff;
+  color: #10131d;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+  animation: globito-in 0.35s ease;
+}
+.wa-globito a { color: inherit; font-weight: 700; font-size: 15px; text-decoration: none; padding: 8px 0; }
+.wa-globito button { min-width: 32px; min-height: 32px; border: none; background: none; color: #6b7280; font-size: 14px; cursor: pointer; }
+@keyframes globito-in { from { opacity: 0; transform: translateY(8px) scale(0.95); } }
+@media (prefers-reduced-motion: reduce) { .wa-globito { animation: none; } }
