@@ -226,7 +226,6 @@
         parlante.addEventListener("click", function (event) { event.stopPropagation(); alternar(); });
         video.addEventListener("click", alternar);
       }
-      add('<p class="hint"><span>↓</span> Mirá cada parte más de cerca</p>');
       var abiertas = [];
       function tarjeta(destino, titulo, frase, clip, i) {
         var item = el('<section class="tab-ver" style="--d:' + (i * 0.1) + 's"><button type="button" aria-expanded="false"><i>▶</i><span>' + titulo + "</span></button></section>");
@@ -253,9 +252,14 @@
         abiertas.push(cerrar);
         destino.appendChild(item);
       }
-      var estrellas = ESTRELLAS[state.rubro];
-      var fila = add('<div class="stars"></div>');
-      estrellas.forEach(function (e, i) { tarjeta(fila, e[0], e[1], CLIPS[e[2]] || e[2], i); });
+      // 04/12: solo el video (pedido del usuario: "es mucha cosa"; casi nadie
+      // abria las pestañas "Ver ..."). Quedan aca por si se vuelven a poner.
+      var CON_PESTANAS = false;
+      if (CON_PESTANAS || !VIDEOS[state.rubro]) {
+        var estrellas = ESTRELLAS[state.rubro];
+        var fila = add('<div class="stars"></div>');
+        estrellas.forEach(function (e, i) { tarjeta(fila, e[0], e[1], CLIPS[e[2]] || e[2], i); });
+      }
       add('<p class="pasos"><b>Empezar es simple:</b> nos escribís · te la dejamos andando · la usás 1 mes gratis</p>');
       var fijo = add('<div class="fijo"><button type="button" class="btn gold">¿Querés ver los precios?</button></div>');
       fijo.firstChild.addEventListener("click", function () { medir("cotizador_abrir"); go("planes", state.rubro); });
