@@ -613,6 +613,13 @@ function setupJourneyTracking() {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
         observer.unobserve(entry.target);
+        // 04/12: llego al final de la web sin haber elegido ningun rubro.
+        if (entry.target.classList.contains("closing")) {
+          let eligio = false;
+          try { eligio = sessionStorage.getItem("rc-eligio") === "1"; } catch (e) { /* sin storage */ }
+          if (!eligio) track("ver_seccion", { section: "pie-sin-rubro" });
+          return;
+        }
         track("ver_seccion", { section: entry.target.id });
       });
     },
@@ -624,6 +631,8 @@ function setupJourneyTracking() {
     const section = document.getElementById(id);
     if (section) observer.observe(section);
   });
+  const closing = document.querySelector(".closing");
+  if (closing) observer.observe(closing);
 }
 
 showAdminBar();
